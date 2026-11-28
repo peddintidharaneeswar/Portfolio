@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-signature: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #111113;
+    background-color: #FAFAFA;
+  }
+
+  html.dark {
+    color: #F4F4F5;
+    background-color: #050507;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes hero-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.hero-portrait-orbit-container {
+  container-type: size;
+}
+
+.hero-portrait-orbit-disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160cqmax;
+  height: 160cqmax;
+  background: conic-gradient(
+    from 0deg,
+    rgba(212, 212, 216, 0.35) 0deg,
+    rgba(226, 232, 240, 0.95) 38deg,
+    rgba(96, 165, 250, 0.78) 68deg,
+    rgba(37, 99, 235, 0.92) 96deg,
+    rgba(147, 197, 253, 0.72) 126deg,
+    rgba(228, 228, 231, 0.4) 166deg,
+    rgba(244, 244, 245, 0.92) 235deg,
+    rgba(191, 219, 254, 0.55) 270deg,
+    rgba(212, 212, 216, 0.35) 320deg,
+    rgba(212, 212, 216, 0.35) 360deg
+  );
+  animation: hero-orbit-spin 10s linear infinite;
+  will-change: transform;
+}
+
+html.dark .hero-portrait-orbit-disc {
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.1) 0deg,
+    rgba(212, 212, 216, 0.72) 40deg,
+    rgba(96, 165, 250, 0.88) 74deg,
+    rgba(37, 99, 235, 0.95) 102deg,
+    rgba(147, 197, 253, 0.78) 132deg,
+    rgba(255, 255, 255, 0.12) 172deg,
+    rgba(228, 228, 231, 0.58) 240deg,
+    rgba(96, 165, 250, 0.44) 275deg,
+    rgba(255, 255, 255, 0.1) 325deg,
+    rgba(255, 255, 255, 0.1) 360deg
+  );
+}
+
+.liquid-dock-active-pill {
+  will-change: transform, width;
+  transition-property: transform, width, box-shadow;
+  transition-duration: 340ms, 280ms, 180ms;
+  transition-timing-function:
+    cubic-bezier(0.22, 1.24, 0.36, 1),
+    cubic-bezier(0.22, 1.24, 0.36, 1),
+    ease-out;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .liquid-dock-active-pill {
+    transition-duration: 420ms, 340ms, 180ms;
+    transition-timing-function:
+      linear(
+        0,
+        0.012,
+        0.047 2.2%,
+        0.175 4.8%,
+        0.412 8.2%,
+        0.692 12.4%,
+        0.916 17.2%,
+        1.032 22.2%,
+        1.058 26.8%,
+        1.045 31.8%,
+        1.016 39%,
+        0.996 47.5%,
+        0.992 55%,
+        0.998 68%,
+        1.001 80%,
+        1
+      ),
+      cubic-bezier(0.22, 1.24, 0.36, 1),
+      ease-out;
+  }
+}
+
+@keyframes reading-progress-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.reading-progress-fill {
+  background-image: linear-gradient(
+    90deg,
+    #1d4ed8 0%,
+    #2563eb 35%,
+    #60a5fa 55%,
+    #cbd5e1 72%,
+    #2563eb 90%,
+    #1d4ed8 100%
+  );
+  background-size: 200% 100%;
+  animation: reading-progress-flow 4s linear infinite;
+  will-change: transform;
+}
+
+html.dark .reading-progress-fill {
+  background-image: linear-gradient(
+    90deg,
+    #2563eb 0%,
+    #60a5fa 40%,
+    #e4e4e7 65%,
+    #60a5fa 85%,
+    #2563eb 100%
+  );
+}
+
+@keyframes launch-header-drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes launch-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes launch-portrait-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes launch-dock-spring-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes launch-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes launch-rule-sweep {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+.launch-header {
+  animation: launch-header-drop 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.launch-rise {
+  animation: launch-rise 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.launch-portrait {
+  animation: launch-portrait-reveal 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.launch-dock {
+  animation: launch-dock-spring-in 560ms cubic-bezier(0.22, 1.22, 0.36, 1) both;
+}
+
+.launch-fade {
+  animation: launch-fade-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.launch-rule-sweep {
+  transform-origin: left center;
+  animation: launch-rule-sweep 950ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+
+
+
